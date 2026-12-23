@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemini Education — AI Course Advisor</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div class="logo">◆ GEMINI <span>EDUCATION</span></div><nav><a href="#courses">Courses</a><a href="#advisor">AI Advisor</a><a href="#career">Career Paths</a><a href="#admin">Admin</a></nav></header>
+<section class="hero"><h1>Find your engineering career path.<br><em>Powered by AI.</em></h1>
+<p>CAD · CAM · CAE · CNC Programming · Product Design · Robotics · Industrial Automation — with career guidance & placement support.</p>
+<div class="stats"><div><b id="statCourses">12</b><span>Courses</span></div><div><b>7</b><span>Domains</span></div><div><b id="statLeads">0</b><span>Leads captured</span></div><div><b>100%</b><span>Practical training</span></div></div></section>
+
+<section id="advisor" class="wrap"><h2>🤖 AI Course Advisor</h2>
+<div class="grid2">
+ <div class="card chat"><div id="chatLog"></div>
+  <div class="quick" id="quick"></div>
+  <form id="chatForm"><input id="chatInput" placeholder="Ask: I want a job in design, I'm a fresher, budget 30k…" autocomplete="off"><button>Send</button></form>
+ </div>
+ <div class="card"><h3>🎯 Get a personalised recommendation</h3>
+  <label>Your goal</label><select id="goal"><option value="job">Get a job fast</option><option value="design">Become a design engineer</option><option value="manufacturing">Manufacturing / CNC career</option><option value="simulation">Simulation / CAE career</option><option value="automation">Robotics & automation</option><option value="upskill">Upskill in current job</option></select>
+  <label>Experience</label><select id="exp"><option value="student">Student</option><option value="fresher">Fresher (0–1 yr)</option><option value="experienced">Experienced (1+ yr)</option></select>
+  <label>Budget</label><select id="budget"><option value="20000">Under ₹20,000</option><option value="40000">₹20,000–₹40,000</option><option value="100000">₹40,000+</option></select>
+  <label>Preferred mode</label><select id="mode"><option>Online</option><option>Offline</option><option>Hybrid</option></select>
+  <button class="primary" id="recommendBtn">Recommend my course →</button>
+  <div id="recResult"></div>
+ </div>
+</div></section>
+
+<section id="courses" class="wrap"><h2>📚 Course Catalogue</h2>
+<div class="filters" id="filters"></div><div class="cards" id="courseCards"></div></section>
+
+<section id="career" class="wrap"><h2>🧭 Career Guidance Paths</h2><div class="cards" id="careerCards"></div></section>
+
+<section id="enrol" class="wrap"><h2>📝 Enrol / Book a Free Counselling Call</h2>
+<div class="card"><form id="leadForm">
+<div class="formgrid">
+<label>Full name*<input required id="lName" placeholder="Your name"></label>
+<label>Phone (WhatsApp)*<input required id="lPhone" pattern="[0-9+ ]{10,15}" placeholder="+91 …"></label>
+<label>Email*<input required type="email" id="lEmail" placeholder="you@mail.com"></label>
+<label>City<input id="lCity" placeholder="City"></label>
+<label>Interested course<select id="lCourse"></select></label>
+<label>When do you want to start?<select id="lWhen"><option value="now">Immediately</option><option value="month">Within a month</option><option value="later">Just exploring</option></select></label>
+<label>Current status<select id="lStatus"><option>Student</option><option>Fresher</option><option>Working professional</option></select></label>
+<label>Budget range<select id="lBudget"><option value="low">Under ₹20k</option><option value="mid">₹20k–₹40k</option><option value="high">₹40k+</option></select></label>
+</div>
+<label>Message / goal<textarea id="lMsg" rows="2" placeholder="e.g. Mechanical graduate, want design job in Hyderabad"></textarea></label>
+<button class="primary">Submit & get counselling →</button><div id="leadResult"></div>
+</form></div></section>
+
+<section id="admin" class="wrap"><h2>🔐 Admin — Leads Dashboard</h2>
+<div class="card"><div class="adminbar"><input id="adminSearch" placeholder="Search name / phone / course…">
+<select id="adminFilter"><option value="">All priorities</option><option>Hot</option><option>Warm</option><option>Cold</option></select>
+<button id="exportCsv">Export CSV</button><button id="seedBtn">Load sample leads</button></div>
+<div id="adminStats"></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Course</th><th>Score</th><th>Priority</th><th>Status</th><th>When</th></tr></thead><tbody id="leadRows"></tbody></table></div>
+<p class="muted">Lead score: start urgency + budget fit + status + contact completeness (0–100). Hot ≥70 · Warm 40–69 · Cold &lt;40. Follow-up automation: Hot = call within 1 hour, Warm = WhatsApp within 24h, Cold = nurture drip.</p></div></section>
+
+<footer>Gemini Education · AI Course Selling & Lead Generation Agent · Built by Pakki Venkata Kesari Nandan</footer>
+<script src="app.js"></script></body></html>
